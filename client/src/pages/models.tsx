@@ -81,8 +81,8 @@ export function ModelsPage(): React.JSX.Element {
 			</div>
 
 			<Card className="overflow-hidden">
-				<Table className="w-full tabular text-xs table-fixed">
-					<TableHeader className="border-b border-line bg-elev2/40">
+				<Table className="table-fixed">
+					<TableHeader>
 						<TableRow>
 							<TableHead className="w-14 text-right">#</TableHead>
 							<SortHeader

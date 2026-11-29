@@ -430,9 +430,7 @@ export function UserDetailPage({ email }: { email: string }): React.JSX.Element 
 						</div>
 					</div>
 				</div>
-				<div className="px-5 py-3 border-b border-line">
-					<Typography variant="section-title">GITHUB ACTIVITY · {winLabel}</Typography>
-				</div>
+				<SectionHeader title="GITHUB ACTIVITY" subtitle={winLabel} />
 				<div className="grid grid-cols-1 lg:grid-cols-[minmax(0,max-content)_1fr] divide-y lg:divide-y-0 lg:divide-x divide-line">
 					<div className="p-4 overflow-x-auto flex items-center min-h-[190px] min-w-0">
 						{githubHeatmapQuery.isLoading ? (
@@ -536,12 +534,12 @@ export function UserDetailPage({ email }: { email: string }): React.JSX.Element 
 
 			{/* Model Recommendations */}
 			{recommendations.length > 0 && (
-				<Card className="overflow-hidden p-5 border-amber/30 bg-amber/5">
+				<Card className="overflow-hidden border-amber/30 bg-amber/5">
 					<SectionHeader
 						title="MODEL RECOMMENDATIONS"
 						subtitle={`${recommendations.length} SUGGESTION${recommendations.length === 1 ? "" : "S"}`}
 					/>
-					<div className="space-y-3 pt-3">
+					<div className="p-5 space-y-3">
 						{recommendations.map((rec) => (
 							<div
 								key={rec.id}
@@ -594,16 +592,14 @@ export function UserDetailPage({ email }: { email: string }): React.JSX.Element 
 			{/* Alert history (admin-only) */}
 			{isAdmin ? (
 				<Card>
-					<div className="px-5 py-3 border-b border-line flex items-center justify-between">
-						<Typography variant="section-title">ALERT HISTORY · 365D</Typography>
-					</div>
+					<SectionHeader title="ALERT HISTORY" subtitle="365D" />
 					{alertsQuery.isLoading ? (
 						<div className="px-5 py-4 text-xs text-fg-muted">── loading ──</div>
 					) : (alertsQuery.data ?? []).length === 0 ? (
 						<div className="px-5 py-4 text-xs text-fg-muted">— no alerts on record —</div>
 					) : (
-						<Table className="w-full tabular text-xs">
-							<TableHeader className="border-b border-line bg-elev2/40">
+						<Table>
+							<TableHeader>
 								<TableRow>
 									<TableHead className="w-14 text-right">#</TableHead>
 									<TableHead>DATE</TableHead>

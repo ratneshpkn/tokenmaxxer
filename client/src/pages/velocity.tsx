@@ -350,8 +350,8 @@ export function VelocityPage(): React.JSX.Element {
 				<div className="col-span-12 lg:col-span-7">
 					<Card className="overflow-hidden">
 						<SectionHeader title="TEAMS · VELOCITY & ADOPTION" subtitle={winLabel} />
-						<Table className="w-full tabular text-xs">
-							<TableHeader className="border-b border-line bg-elev2/40">
+						<Table>
+							<TableHeader>
 								<TableRow>
 									<TableHead className="w-[180px]">TEAM</TableHead>
 									<SortHeader

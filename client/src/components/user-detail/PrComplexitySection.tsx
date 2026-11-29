@@ -77,7 +77,7 @@ export function PrComplexitySection({
 											? "bg-mint/10 text-mint border-mint/30"
 											: (prComplexity.weightedAvgComplexity ?? 0) <= 3.5
 												? "bg-amber-hot/10 text-amber-hot border-amber-hot/30"
-												: "bg-crimson/10 text-crimson border-crimson/30",
+												: "bg-rose/10 text-rose border-rose/30",
 									)}
 								>
 									{(prComplexity.weightedAvgComplexity ?? 0) <= 2
@@ -229,8 +229,8 @@ export function PrComplexitySection({
 						</DialogDescription>
 					</DialogHeader>
 					<div className="mt-2 border border-line rounded-xs overflow-x-auto">
-						<Table className="w-full tabular text-xs">
-							<TableHeader className="border-b border-line bg-elev2/40">
+						<Table>
+							<TableHeader>
 								<TableRow>
 									<TableHead className="w-[180px]">PULL REQUEST</TableHead>
 									<TableHead className="w-[120px]">CATEGORY</TableHead>
@@ -262,7 +262,7 @@ export function PrComplexitySection({
 															? "bg-mint/10 text-mint border-mint/30"
 															: pr.complexityScore <= 3
 																? "bg-amber-hot/10 text-amber-hot border-amber-hot/30"
-																: "bg-crimson/10 text-crimson border-crimson/30",
+																: "bg-rose/10 text-rose border-rose/30",
 													)}
 												>
 													{pr.complexityScore} / 5

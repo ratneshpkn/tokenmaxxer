@@ -80,7 +80,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 						key={t.id}
 						className={`pointer-events-auto flex items-start gap-3 p-3 rounded-lg border shadow-lg backdrop-blur-md transition-all duration-200 animate-in fade-in slide-in-from-bottom-2 ${
 							t.variant === "destructive"
-								? "bg-bg/95 border-rose-500/40 text-fg"
+								? "bg-bg/95 border-rose/40 text-fg"
 								: t.variant === "success"
 									? "bg-bg/95 border-mint/40 text-fg"
 									: "bg-bg/95 border-line text-fg"
@@ -88,7 +88,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 					>
 						<div className="mt-0.5 shrink-0">
 							{t.variant === "destructive" ? (
-								<AlertCircle className="h-4 w-4 text-rose-400" />
+								<AlertCircle className="h-4 w-4 text-rose" />
 							) : t.variant === "success" ? (
 								<CheckCircle2 className="h-4 w-4 text-mint" />
 							) : (

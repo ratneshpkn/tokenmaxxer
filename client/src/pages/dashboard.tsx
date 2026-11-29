@@ -168,12 +168,7 @@ export function DashboardPage(): React.JSX.Element {
 	return (
 		<div className="space-y-6 fade-rise">
 			<div className="flex items-center justify-end">
-				<Button
-					variant="outline"
-					size="sm"
-					onClick={() => setShowFlexCard(true)}
-					className="h-7 text-xs tracked bg-transparent border-line hover:bg-elev2"
-				>
+				<Button variant="outline" size="sm" onClick={() => setShowFlexCard(true)}>
 					<Share2 className="w-3 h-3 mr-1.5" /> SHARE STATS
 				</Button>
 			</div>
@@ -385,19 +380,22 @@ export function DashboardPage(): React.JSX.Element {
 
 			{/* ── Model mix · stacked bar + ranked list with sparklines ─────── */}
 			<Card>
-				<div className="px-5 py-3 border-b border-line flex items-center justify-between">
-					<Typography variant="section-title">MODEL MIX · {winLabel}</Typography>
-					<Typography variant="label" className="flex items-center gap-3">
-						<span>
-							<span className="inline-block w-2 h-2 bg-amber mr-1.5" />
-							CLAUDE CODE
-						</span>
-						<span>
-							<span className="inline-block w-2 h-2 bg-sky mr-1.5" />
-							CURSOR
-						</span>
-					</Typography>
-				</div>
+				<SectionHeader
+					title="MODEL MIX"
+					subtitle={winLabel}
+					action={
+						<Typography variant="label" className="flex items-center gap-3">
+							<span>
+								<span className="inline-block w-2 h-2 bg-amber mr-1.5" />
+								CLAUDE CODE
+							</span>
+							<span>
+								<span className="inline-block w-2 h-2 bg-sky mr-1.5" />
+								CURSOR
+							</span>
+						</Typography>
+					}
+				/>
 				<ModelMixSection modelMix={modelMix ?? []} isViewer={isViewer} />
 			</Card>
 
@@ -455,22 +453,26 @@ export function DashboardPage(): React.JSX.Element {
 
 				{!isViewer ? (
 					<Card className="lg:col-span-5">
-						<div className="px-5 py-3 border-b border-line flex items-center justify-between">
-							<span className="text-xs tracked text-amber-hot flex items-center gap-2">
-								{totalOpenAlerts > 0 ? (
-									<span className="pip-danger" />
-								) : (
-									<span className="pip-live" />
-								)}
-								OPEN ALERTS
-								{totalOpenAlerts > severeAlerts.length ? (
-									<span className="text-fg-muted">({totalOpenAlerts})</span>
-								) : null}
-							</span>
-							<Link href="/alerts" className="text-xs tracked text-fg-muted hover:text-amber">
-								▸ ALL ALERTS
-							</Link>
-						</div>
+						<SectionHeader
+							title={
+								<span className="text-amber-hot flex items-center gap-2">
+									{totalOpenAlerts > 0 ? (
+										<span className="pip-danger" />
+									) : (
+										<span className="pip-live" />
+									)}
+									OPEN ALERTS
+									{totalOpenAlerts > severeAlerts.length ? (
+										<span className="text-fg-muted">({totalOpenAlerts})</span>
+									) : null}
+								</span>
+							}
+							action={
+								<Typography asChild variant="label" className="hover:text-amber">
+									<Link href="/alerts">▸ ALL ALERTS</Link>
+								</Typography>
+							}
+						/>
 						{severeAlerts.length > 0 ? (
 							<ul className="divide-y divide-line/60">
 								{severeAlerts.map((a) => {

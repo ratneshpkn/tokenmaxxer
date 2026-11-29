@@ -12,7 +12,7 @@ export const Table = forwardRef<HTMLTableElement, HTMLAttributes<HTMLTableElemen
 		<div className="relative w-full overflow-auto">
 			<table
 				ref={ref}
-				className={cn("w-full caption-bottom text-sm tabular", className)}
+				className={cn("w-full caption-bottom text-xs tabular", className)}
 				{...props}
 			/>
 		</div>
@@ -24,7 +24,11 @@ export const TableHeader = forwardRef<
 	HTMLTableSectionElement,
 	HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-	<thead ref={ref} className={cn("[&_tr]:border-b [&_tr]:border-line", className)} {...props} />
+	<thead
+		ref={ref}
+		className={cn("bg-elev2/40 [&_tr]:border-b [&_tr]:border-line", className)}
+		{...props}
+	/>
 ))
 TableHeader.displayName = "TableHeader"
 

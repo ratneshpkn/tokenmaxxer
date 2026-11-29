@@ -70,7 +70,7 @@ export function AccessSection(): React.JSX.Element {
 						</span>
 					}
 				/>
-				<Table className="w-full tabular text-xs">
+				<Table>
 					<TableHeader>
 						<TableRow>
 							<TableHead className="px-5">USER</TableHead>
@@ -129,7 +129,7 @@ export function AccessSection(): React.JSX.Element {
 				<div className="p-5 space-y-4">
 					<div className="flex gap-2 items-end">
 						<div className="flex-1">
-							<Label className="text-xs tracked text-fg-muted">EMAIL</Label>
+							<Label>EMAIL</Label>
 							<Input
 								value={inviteEmail}
 								onChange={(e) => setInviteEmail(e.target.value)}
@@ -138,7 +138,7 @@ export function AccessSection(): React.JSX.Element {
 							/>
 						</div>
 						<div className="w-32">
-							<Label className="text-xs tracked text-fg-muted">ROLE</Label>
+							<Label>ROLE</Label>
 							<Select
 								value={inviteRole}
 								onValueChange={(val) => setInviteRole(val as "viewer" | "admin")}
@@ -160,7 +160,7 @@ export function AccessSection(): React.JSX.Element {
 						</Button>
 					</div>
 					{invites.length > 0 ? (
-						<Table className="w-full tabular text-xs">
+						<Table>
 							<TableHeader>
 								<TableRow>
 									<TableHead className="px-2">EMAIL</TableHead>

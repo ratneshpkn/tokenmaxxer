@@ -77,7 +77,7 @@ export function SyncSection(): React.JSX.Element {
 
 			<Card>
 				<SectionHeader title="RECENT SYNC RUNS" />
-				<Table className="w-full tabular text-xs">
+				<Table>
 					<TableHeader>
 						<TableRow>
 							<TableHead className="px-3">JOB</TableHead>
