@@ -70,8 +70,8 @@ export function AlertsPage(): React.JSX.Element {
 			</div>
 
 			<Card className="overflow-hidden">
-				<Table className="w-full tabular text-xs">
-					<TableHeader className="border-b border-line bg-elev2/40">
+				<Table>
+					<TableHeader>
 						<TableRow>
 							<TableHead className="w-14 text-right">#</TableHead>
 							<TableHead>DATE</TableHead>

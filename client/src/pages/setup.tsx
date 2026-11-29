@@ -122,9 +122,7 @@ export function SetupPage(): React.JSX.Element {
 									/>
 								</div>
 								<div>
-									<Label htmlFor="domain" className="text-[10px] tracked text-fg-muted">
-										ALLOWED EMAIL DOMAINS (COMMA-SEPARATED, OPTIONAL)
-									</Label>
+									<Label htmlFor="domain">ALLOWED EMAIL DOMAINS (COMMA-SEPARATED, OPTIONAL)</Label>
 									<Input
 										id="domain"
 										value={allowedDomain}
@@ -151,9 +149,7 @@ export function SetupPage(): React.JSX.Element {
 							<div className="space-y-4">
 								<div>
 									<div className="flex items-center justify-between mb-1">
-										<Label htmlFor="anthropic" className="text-[10px] tracked text-fg-muted">
-											ANTHROPIC ADMIN API KEY
-										</Label>
+										<Label htmlFor="anthropic">ANTHROPIC ADMIN API KEY</Label>
 										<ValidationStatusPip state={anthropicVal.state} />
 									</div>
 									<Input
@@ -170,9 +166,7 @@ export function SetupPage(): React.JSX.Element {
 								</div>
 								<div>
 									<div className="flex items-center justify-between mb-1">
-										<Label htmlFor="cursor" className="text-[10px] tracked text-fg-muted">
-											CURSOR ADMIN API KEY
-										</Label>
+										<Label htmlFor="cursor">CURSOR ADMIN API KEY</Label>
 										<ValidationStatusPip state={cursorVal.state} />
 									</div>
 									<Input
@@ -197,9 +191,7 @@ export function SetupPage(): React.JSX.Element {
 							<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 								<div className="md:col-span-2">
 									<div className="flex items-center justify-between mb-1">
-										<Label htmlFor="githubToken" className="text-[10px] tracked text-fg-muted">
-											GITHUB PERSONAL ACCESS TOKEN
-										</Label>
+										<Label htmlFor="githubToken">GITHUB PERSONAL ACCESS TOKEN</Label>
 										<ValidationStatusPip state={githubVal.state} />
 									</div>
 									<Input
@@ -214,9 +206,7 @@ export function SetupPage(): React.JSX.Element {
 									) : null}
 								</div>
 								<div className="md:col-span-2">
-									<Label htmlFor="githubOrg" className="text-[10px] tracked text-fg-muted">
-										GITHUB ORGANIZATION NAME
-									</Label>
+									<Label htmlFor="githubOrg">GITHUB ORGANIZATION NAME</Label>
 									<Input
 										id="githubOrg"
 										value={githubOrg}
@@ -234,9 +224,7 @@ export function SetupPage(): React.JSX.Element {
 							<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 								<div className="md:col-span-2">
 									<div className="flex items-center justify-between mb-1">
-										<Label htmlFor="slackToken" className="text-[10px] tracked text-fg-muted">
-											SLACK BOT TOKEN
-										</Label>
+										<Label htmlFor="slackToken">SLACK BOT TOKEN</Label>
 										<ValidationStatusPip state={slackVal.state} />
 									</div>
 									<Input
@@ -248,9 +236,7 @@ export function SetupPage(): React.JSX.Element {
 									/>
 								</div>
 								<div>
-									<Label htmlFor="slackChannel" className="text-[10px] tracked text-fg-muted">
-										SLACK CHANNEL ID
-									</Label>
+									<Label htmlFor="slackChannel">SLACK CHANNEL ID</Label>
 									<Input
 										id="slackChannel"
 										value={slackChannel}
@@ -261,7 +247,7 @@ export function SetupPage(): React.JSX.Element {
 								</div>
 								<div className="grid grid-cols-2 gap-2">
 									<div>
-										<Label className="text-[10px] tracked text-fg-muted">CC ALERT $/DAY</Label>
+										<Label>CC ALERT $/DAY</Label>
 										<Input
 											type="number"
 											value={ccThreshold}
@@ -270,7 +256,7 @@ export function SetupPage(): React.JSX.Element {
 										/>
 									</div>
 									<div>
-										<Label className="text-[10px] tracked text-fg-muted">CU ALERT $/DAY</Label>
+										<Label>CU ALERT $/DAY</Label>
 										<Input
 											type="number"
 											value={cuThreshold}

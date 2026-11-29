@@ -372,8 +372,8 @@ export function ModelDetailPage({ model }: { model: string }): React.JSX.Element
 					subtitle={winLabel}
 					action={<SearchInput value={filter} onChange={setFilter} placeholder="filter…" />}
 				/>
-				<Table className="w-full tabular text-xs table-fixed">
-					<TableHeader className="border-b border-line bg-elev2/40">
+				<Table className="table-fixed">
+					<TableHeader>
 						<TableRow>
 							<TableHead className="w-14 text-right">#</TableHead>
 							<SortHeader
@@ -444,8 +444,8 @@ export function ModelDetailPage({ model }: { model: string }): React.JSX.Element
 					subtitle={winLabel}
 					action={<SearchInput value={rawFilter} onChange={setRawFilter} placeholder="filter…" />}
 				/>
-				<Table className="w-full tabular text-xs table-fixed">
-					<TableHeader className="border-b border-line bg-elev2/40">
+				<Table className="table-fixed">
+					<TableHeader>
 						<TableRow>
 							<TableHead className="w-14 text-right">#</TableHead>
 							<SortHeader
@@ -518,8 +518,8 @@ export function ModelDetailPage({ model }: { model: string }): React.JSX.Element
 						title="TEAM USAGE"
 						subtitle={`${teamBreakdown.length} TEAMS USING THIS MODEL`}
 					/>
-					<Table className="w-full tabular text-xs table-fixed">
-						<TableHeader className="border-b border-line bg-elev2/40">
+					<Table className="table-fixed">
+						<TableHeader>
 							<TableRow>
 								<TableHead className="w-14 text-right">#</TableHead>
 								<TableHead>TEAM</TableHead>

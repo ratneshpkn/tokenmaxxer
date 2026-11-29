@@ -7,6 +7,7 @@ import {
 	type ValidationState,
 	ValidationStatusPip,
 } from "@/components/KeyValidation"
+import { SectionHeader } from "@/components/SectionHeader"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -53,9 +54,7 @@ function SecretField({
 	return (
 		<div className={className}>
 			<div className="flex items-center justify-between mb-1">
-				<Label htmlFor={id} className="text-xs tracked text-fg-muted">
-					{label}
-				</Label>
+				<Label htmlFor={id}>{label}</Label>
 				<div className="flex items-center gap-2">
 					{isSet && !cleared && (
 						<button
@@ -303,38 +302,40 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 
 	return (
 		<Card>
-			<div className="px-5 py-3 border-b border-line flex justify-between items-center">
-				<span className="text-xs tracked text-fg">WORKSPACE CONFIGURATION</span>
-				{updateConfig.isPending && (
-					<span className="text-xs tracked text-amber">⏳ SAVING CHANGES…</span>
-				)}
-			</div>
+			<SectionHeader
+				title="WORKSPACE CONFIGURATION"
+				action={
+					updateConfig.isPending ? (
+						<span className="text-xs tracked text-amber">⏳ SAVING CHANGES…</span>
+					) : null
+				}
+			/>
 			<div className="p-5 space-y-6">
 				{/* Section 1: Org Details */}
 				<div>
 					<div className="flex justify-between items-center mb-3">
 						<div className="text-xs tracked text-amber">/ 01 · ORGANIZATION</div>
 						{editingSection === null && (
-							<button
-								type="button"
+							<Button
+								variant="ghost"
+								size="xs"
 								onClick={() => setEditingSection("org")}
-								className="flex items-center gap-1.5 text-[9px] tracked text-fg-muted hover:text-amber cursor-pointer transition-colors border-none bg-transparent outline-none"
 								title="Edit Organization Details"
 							>
 								<Edit2 className="h-2.5 w-2.5" strokeWidth={1.5} />
 								EDIT
-							</button>
+							</Button>
 						)}
 					</div>
 
 					{editingSection !== "org" ? (
 						<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 							<div>
-								<Label className="text-xs tracked text-fg-muted">ORG NAME</Label>
+								<Label>ORG NAME</Label>
 								<p className="mt-1 text-fg text-sm">{adminCfg?.orgName || "—"}</p>
 							</div>
 							<div>
-								<Label className="text-xs tracked text-fg-muted">ALLOWED EMAIL DOMAINS</Label>
+								<Label>ALLOWED EMAIL DOMAINS</Label>
 								{adminCfg?.allowedEmailDomains && adminCfg.allowedEmailDomains.length > 0 ? (
 									<div className="mt-1 flex flex-wrap gap-1.5">
 										{adminCfg.allowedEmailDomains.map((d) => (
@@ -348,13 +349,13 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 								)}
 							</div>
 							<div>
-								<Label className="text-xs tracked text-fg-muted">SELF-SIGNUP</Label>
+								<Label>SELF-SIGNUP</Label>
 								<p className="mt-1 text-fg text-sm">
 									{adminCfg?.openSignupEnabled ? "Enabled (domain-gated)" : "Invite-only"}
 								</p>
 							</div>
 							<div>
-								<Label className="text-xs tracked text-fg-muted">SPEND VISIBILITY</Label>
+								<Label>SPEND VISIBILITY</Label>
 								<p className="mt-1 text-fg text-sm">
 									{adminCfg?.spendVisibility === "admin_only"
 										? "Admin Only"
@@ -368,9 +369,7 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 						<div className="space-y-4">
 							<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 								<div>
-									<Label htmlFor="orgName" className="text-xs tracked text-fg-muted">
-										ORG NAME
-									</Label>
+									<Label htmlFor="orgName">ORG NAME</Label>
 									<Input
 										id="orgName"
 										value={orgName}
@@ -380,9 +379,7 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 									/>
 								</div>
 								<div>
-									<Label htmlFor="domain" className="text-xs tracked text-fg-muted">
-										ALLOWED EMAIL DOMAINS (COMMA-SEPARATED, OPTIONAL)
-									</Label>
+									<Label htmlFor="domain">ALLOWED EMAIL DOMAINS (COMMA-SEPARATED, OPTIONAL)</Label>
 									<Input
 										id="domain"
 										value={allowedDomain}
@@ -392,7 +389,7 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 									/>
 								</div>
 								<div>
-									<Label className="text-xs tracked text-fg-muted">SELF-SIGNUP</Label>
+									<Label>SELF-SIGNUP</Label>
 									<div className="mt-2 flex items-center gap-2 text-xs text-fg-muted select-none">
 										<Checkbox
 											id="openSignup"
@@ -405,7 +402,7 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 									</div>
 								</div>
 								<div>
-									<Label className="text-xs tracked text-fg-muted">SPEND VISIBILITY</Label>
+									<Label>SPEND VISIBILITY</Label>
 									<Select
 										value={spendVisibility}
 										onValueChange={(val) =>
@@ -424,17 +421,13 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 								</div>
 							</div>
 							<div className="flex justify-end gap-2 pt-2">
-								<button
-									type="button"
-									onClick={() => handleCancel("org")}
-									className="text-xs px-3 h-7 text-fg-muted hover:text-fg border border-line hover:border-line-strong transition-colors cursor-pointer bg-transparent"
-								>
+								<Button variant="outline" size="sm" onClick={() => handleCancel("org")}>
 									CANCEL
-								</button>
+								</Button>
 								<Button
+									size="sm"
 									onClick={() => updateConfig.mutate("org")}
 									disabled={updateConfig.isPending || orgName.trim().length === 0}
-									className="h-7 px-3 text-xs"
 								>
 									SAVE
 								</Button>
@@ -450,28 +443,28 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 					<div className="flex justify-between items-center mb-3">
 						<div className="text-xs tracked text-amber">/ 02 · GOOGLE OAUTH</div>
 						{editingSection === null && (
-							<button
-								type="button"
+							<Button
+								variant="ghost"
+								size="xs"
 								onClick={() => setEditingSection("oauth")}
-								className="flex items-center gap-1.5 text-[9px] tracked text-fg-muted hover:text-amber cursor-pointer transition-colors border-none bg-transparent outline-none"
 								title="Edit Google OAuth Configuration"
 							>
 								<Edit2 className="h-2.5 w-2.5" strokeWidth={1.5} />
 								EDIT
-							</button>
+							</Button>
 						)}
 					</div>
 
 					{editingSection !== "oauth" ? (
 						<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 							<div>
-								<Label className="text-xs tracked text-fg-muted">STATUS</Label>
+								<Label>STATUS</Label>
 								<p className="mt-1 text-fg text-sm">
 									{adminCfg?.googleOauthEnabled ? "Enabled" : "Disabled"}
 								</p>
 							</div>
 							<div>
-								<Label className="text-xs tracked text-fg-muted">AUTH RESTRICTION</Label>
+								<Label>AUTH RESTRICTION</Label>
 								<p className="mt-1 text-fg text-sm">
 									{adminCfg?.passwordAuthDisabled
 										? "Password auth disabled (Google Auth only)"
@@ -481,13 +474,13 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 							{adminCfg?.googleOauthEnabled && (
 								<>
 									<div>
-										<Label className="text-xs tracked text-fg-muted">CLIENT ID</Label>
+										<Label>CLIENT ID</Label>
 										<p className="mt-1 text-fg text-sm font-mono truncate max-w-xs">
 											{adminCfg?.googleClientId || "—"}
 										</p>
 									</div>
 									<div>
-										<Label className="text-xs tracked text-fg-muted">CLIENT SECRET</Label>
+										<Label>CLIENT SECRET</Label>
 										<p className="mt-1 text-fg text-sm font-mono">
 											{adminCfg?.googleClientSecretSet
 												? "•••••••••••• (configured)"
@@ -495,7 +488,7 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 										</p>
 									</div>
 									<div>
-										<Label className="text-xs tracked text-fg-muted">REDIRECT URI</Label>
+										<Label>REDIRECT URI</Label>
 										<p className="mt-1 text-fg text-sm font-mono truncate max-w-xs">
 											{adminCfg?.googleOauthRedirectUri || "—"}
 										</p>
@@ -507,7 +500,7 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 						<div className="space-y-4">
 							<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 								<div>
-									<Label className="text-xs tracked text-fg-muted">STATUS</Label>
+									<Label>STATUS</Label>
 									<div className="mt-2 flex items-center gap-2 text-xs text-fg-muted select-none">
 										<Checkbox
 											id="googleOauthEnabled"
@@ -527,7 +520,7 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 								</div>
 
 								<div>
-									<Label className="text-xs tracked text-fg-muted">AUTH RESTRICTION</Label>
+									<Label>AUTH RESTRICTION</Label>
 									<div className="mt-2 flex items-center gap-2 text-xs text-fg-muted select-none">
 										<Checkbox
 											id="passwordAuthDisabled"
@@ -555,9 +548,7 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 								{googleOauthEnabled && (
 									<>
 										<div>
-											<Label htmlFor="googleClientId" className="text-xs tracked text-fg-muted">
-												GOOGLE CLIENT ID
-											</Label>
+											<Label htmlFor="googleClientId">GOOGLE CLIENT ID</Label>
 											<Input
 												id="googleClientId"
 												value={googleClientId}
@@ -578,12 +569,7 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 											unsetPlaceholder="Enter client secret"
 										/>
 										<div>
-											<Label
-												htmlFor="googleOauthRedirectUri"
-												className="text-xs tracked text-fg-muted"
-											>
-												REDIRECT URI
-											</Label>
+											<Label htmlFor="googleOauthRedirectUri">REDIRECT URI</Label>
 											<Input
 												id="googleOauthRedirectUri"
 												value={googleOauthRedirectUri}
@@ -596,17 +582,13 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 								)}
 							</div>
 							<div className="flex justify-end gap-2 pt-2">
-								<button
-									type="button"
-									onClick={() => handleCancel("oauth")}
-									className="text-xs px-3 h-7 text-fg-muted hover:text-fg border border-line hover:border-line-strong transition-colors cursor-pointer bg-transparent"
-								>
+								<Button variant="outline" size="sm" onClick={() => handleCancel("oauth")}>
 									CANCEL
-								</button>
+								</Button>
 								<Button
+									size="sm"
 									onClick={() => updateConfig.mutate("oauth")}
 									disabled={updateConfig.isPending}
-									className="h-7 px-3 text-xs"
 								>
 									SAVE
 								</Button>
@@ -622,22 +604,22 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 					<div className="flex justify-between items-center mb-3">
 						<div className="text-xs tracked text-amber">/ 03 · CREDENTIALS & API KEYS</div>
 						{editingSection === null && (
-							<button
-								type="button"
+							<Button
+								variant="ghost"
+								size="xs"
 								onClick={() => setEditingSection("creds")}
-								className="flex items-center gap-1.5 text-[9px] tracked text-fg-muted hover:text-amber cursor-pointer transition-colors border-none bg-transparent outline-none"
 								title="Edit Credentials & API Keys"
 							>
 								<Edit2 className="h-2.5 w-2.5" strokeWidth={1.5} />
 								EDIT
-							</button>
+							</Button>
 						)}
 					</div>
 
 					{editingSection !== "creds" ? (
 						<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 							<div>
-								<Label className="text-xs tracked text-fg-muted">ANTHROPIC ADMIN API KEY</Label>
+								<Label>ANTHROPIC ADMIN API KEY</Label>
 								<p className="mt-1 text-fg text-sm font-mono">
 									{adminCfg?.anthropicAdminApiKeySet
 										? "•••••••••••• (configured)"
@@ -645,29 +627,29 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 								</p>
 							</div>
 							<div>
-								<Label className="text-xs tracked text-fg-muted">CURSOR ADMIN API KEY</Label>
+								<Label>CURSOR ADMIN API KEY</Label>
 								<p className="mt-1 text-fg text-sm font-mono">
 									{adminCfg?.cursorAdminApiKeySet ? "•••••••••••• (configured)" : "Not configured"}
 								</p>
 							</div>
 							<div>
-								<Label className="text-xs tracked text-fg-muted">SLACK BOT TOKEN</Label>
+								<Label>SLACK BOT TOKEN</Label>
 								<p className="mt-1 text-fg text-sm font-mono">
 									{adminCfg?.slackBotTokenSet ? "•••••••••••• (configured)" : "Not configured"}
 								</p>
 							</div>
 							<div>
-								<Label className="text-xs tracked text-fg-muted">SLACK CHANNEL ID</Label>
+								<Label>SLACK CHANNEL ID</Label>
 								<p className="mt-1 text-fg text-sm font-mono">{adminCfg?.slackChannelId || "—"}</p>
 							</div>
 							<div>
-								<Label className="text-xs tracked text-fg-muted">GITHUB ACCESS TOKEN</Label>
+								<Label>GITHUB ACCESS TOKEN</Label>
 								<p className="mt-1 text-fg text-sm font-mono">
 									{adminCfg?.githubAccessTokenSet ? "•••••••••••• (configured)" : "Not configured"}
 								</p>
 							</div>
 							<div>
-								<Label className="text-xs tracked text-fg-muted">GITHUB ORGANIZATION</Label>
+								<Label>GITHUB ORGANIZATION</Label>
 								<p className="mt-1 text-fg text-sm font-mono">{adminCfg?.githubOrg || "—"}</p>
 							</div>
 						</div>
@@ -676,9 +658,7 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 							<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 								<div>
 									<div className="flex items-center justify-between mb-1">
-										<Label htmlFor="anthropic" className="text-xs tracked text-fg-muted">
-											ANTHROPIC ADMIN API KEY
-										</Label>
+										<Label htmlFor="anthropic">ANTHROPIC ADMIN API KEY</Label>
 										<ValidationStatusPip state={anthropicVal.state} />
 									</div>
 									<Input
@@ -699,9 +679,7 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 
 								<div>
 									<div className="flex items-center justify-between mb-1">
-										<Label htmlFor="cursor" className="text-xs tracked text-fg-muted">
-											CURSOR ADMIN API KEY
-										</Label>
+										<Label htmlFor="cursor">CURSOR ADMIN API KEY</Label>
 										<ValidationStatusPip state={cursorVal.state} />
 									</div>
 									<Input
@@ -733,9 +711,7 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 								/>
 
 								<div>
-									<Label htmlFor="slackChannel" className="text-xs tracked text-fg-muted">
-										SLACK CHANNEL ID
-									</Label>
+									<Label htmlFor="slackChannel">SLACK CHANNEL ID</Label>
 									<Input
 										id="slackChannel"
 										value={slackChannel}
@@ -758,9 +734,7 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 								/>
 
 								<div>
-									<Label htmlFor="githubOrg" className="text-xs tracked text-fg-muted">
-										GITHUB ORGANIZATION
-									</Label>
+									<Label htmlFor="githubOrg">GITHUB ORGANIZATION</Label>
 									<Input
 										id="githubOrg"
 										value={githubOrg}
@@ -776,9 +750,7 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 									</div>
 									<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 										<div>
-											<Label htmlFor="enrichmentProvider" className="text-xs tracked text-fg-muted">
-												PROVIDER
-											</Label>
+											<Label htmlFor="enrichmentProvider">PROVIDER</Label>
 											<Select
 												value={enrichmentProvider}
 												onValueChange={(val: "anthropic" | "openai" | "openai_compatible") =>
@@ -802,12 +774,7 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 										</div>
 
 										<div>
-											<Label
-												htmlFor="enrichmentModelName"
-												className="text-xs tracked text-fg-muted"
-											>
-												MODEL NAME
-											</Label>
+											<Label htmlFor="enrichmentModelName">MODEL NAME</Label>
 											<Input
 												id="enrichmentModelName"
 												value={enrichmentModelName}
@@ -831,12 +798,7 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 										/>
 
 										<div className="md:col-span-2">
-											<Label
-												htmlFor="enrichmentBaseUrl"
-												className="text-[10px] tracked text-fg-muted"
-											>
-												CUSTOM PROXY / BASE URL (OPTIONAL)
-											</Label>
+											<Label htmlFor="enrichmentBaseUrl">CUSTOM PROXY / BASE URL (OPTIONAL)</Label>
 											<Input
 												id="enrichmentBaseUrl"
 												value={enrichmentBaseUrl}
@@ -849,14 +811,11 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 								</div>
 							</div>
 							<div className="flex justify-end gap-2 pt-2">
-								<button
-									type="button"
-									onClick={() => handleCancel("creds")}
-									className="text-xs px-3 h-7 text-fg-muted hover:text-fg border border-line hover:border-line-strong transition-colors cursor-pointer bg-transparent"
-								>
+								<Button variant="outline" size="sm" onClick={() => handleCancel("creds")}>
 									CANCEL
-								</button>
+								</Button>
 								<Button
+									size="sm"
 									onClick={() => updateConfig.mutate("creds")}
 									disabled={
 										updateConfig.isPending ||
@@ -869,7 +828,6 @@ export function WorkspaceConfigSection(): React.JSX.Element {
 										githubVal.state === "checking" ||
 										githubVal.state === "bad"
 									}
-									className="h-7 px-3 text-xs"
 								>
 									SAVE
 								</Button>

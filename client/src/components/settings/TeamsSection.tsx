@@ -178,8 +178,8 @@ export function TeamsSection(): React.JSX.Element {
 						── no teams configured · create your first team to group engineers ──
 					</div>
 				) : (
-					<Table className="w-full tabular text-xs table-fixed">
-						<TableHeader className="border-b border-line bg-elev2/40">
+					<Table className="table-fixed">
+						<TableHeader>
 							<TableRow>
 								<TableHead className="w-48 px-5">TEAM NAME</TableHead>
 								<TableHead className="px-5">DESCRIPTION</TableHead>
@@ -217,7 +217,7 @@ export function TeamsSection(): React.JSX.Element {
 														deleteTeamMut.mutate(t.id)
 													}
 												}}
-												className="h-7 w-7 p-0 text-rose-500 hover:text-rose-600 hover:bg-rose-500/10"
+												className="h-7 w-7 p-0 text-rose hover:text-rose hover:bg-rose/10"
 											>
 												<Trash2 className="size-3" />
 											</Button>
@@ -252,7 +252,7 @@ export function TeamsSection(): React.JSX.Element {
 
 					<div className="space-y-4 py-2">
 						{teamError ? (
-							<div className="p-2.5 bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs font-mono rounded">
+							<div className="p-2.5 bg-rose/10 border border-rose/30 text-rose text-xs font-mono rounded">
 								{teamError}
 							</div>
 						) : null}

@@ -127,7 +127,7 @@ export function ThresholdsSection(): React.JSX.Element {
 			{userOverrides.length > 0 ? (
 				<div className="border-t border-line p-5">
 					<div className="text-xs tracked text-fg-muted mb-3">PER-USER OVERRIDES</div>
-					<Table className="w-full tabular text-xs">
+					<Table>
 						<TableHeader>
 							<TableRow>
 								<TableHead className="px-2">USER</TableHead>
